@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "对 C 的条件排除了零值，且变大阈值只缩小满足测度前提的集合类。原文的严格截断允许用更大的正常数替换原常数。",
+      "clause": "uniform-threshold",
+      "conclusion": "目标询问可行阈值是否存在。给出一个正常数及适用于全部合格集合的论证即可构成肯定答案。",
+      "definitions": "C 属于实数，取值始终有限。绝对常数的含义是对后续每个集合使用同一个取值。",
+      "dependencies": "范围由印本第 122 页的 absolute constant 与 greater than 两处措辞决定。正性补充使用实数序和阈值单调性。",
+      "hypotheses": "正性由 0 < C 明列。若原文存在某个实阈值 c，改取 max(c, 1) 仍有该性质，因此加上正性条件保持原问的真假。",
+      "nonvacuity": "任给有限的 C，足够大的闭正方形都有严格超过 C 的有限勒贝格测度，所以任何选定阈值都要处理有限测度集合。",
+      "quantifiers": "先存在一个实数 C，再全称量化平面集合 A，所以阈值对所有集合统一，也先于依赖于 A 的三个顶点。",
+      "scope_and_credit": "Erdős 先问存在性，次页另猜最优值。原刊的开圆盘例子给出下界，本次阈值量词保留存在性问题的全部范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "该域包含 Borel 零测集的任意子集，但零测集合无法超越正阈值。测度合格的集合可非闭、非凸、无界或有有限测度。",
+      "clause": "measurable-sets",
+      "conclusion": "可测性前提作用于整个集合，顶点成员关系仍以实际集合 A 判断。用可测子集比较时，同测度保证阈值条件传给子集。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 以两个实坐标表示欧氏平面。NullMeasurableSet A volume 表示关于 volume 的完备化可测性，即题面所用的勒贝格可测性。",
+      "dependencies": "比较采用 Mathlib 的 NullMeasurableSet 定义及 exists_measurable_subset_ae_eq，再用几乎处处相等集合的测度相同和子集的成员关系。",
+      "hypotheses": "目标同时要求完备化可测与体积严格超过阈值。完备化可测集合有同测度的 Borel 可测子集，因此 Borel 版本的顶点可直接传回原集合。",
+      "nonvacuity": "任意大边长的 Borel 正方形属于完备化可测域并可超阈值。这个前提仍允许不规则可测集合，因而一般情形保留在目标内。",
+      "quantifiers": "对每个平面子集 A 单独应用可测性与测度阈值两个前提，两个蕴含之后才选取依赖于 A 的顶点。",
+      "scope_and_credit": "Erdős 的上下文使用平面勒贝格测度。Formal Conjectures 以 MeasurableSet 陈述 Borel 版本，取同测度的 Borel 子集解释两个版本的等价范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰等于选定 C 时严格前提不成立。若统一的严格阈值 C 有效，则取 C+1 作非严格阈值有效，反向可沿用同一非严格阈值。",
+      "clause": "planar-volume",
+      "conclusion": "这个比较确定保证产生单位面积三角形的集合类。面积等于 1 的要求另在存在量词后的等式里表达。",
+      "definitions": "在标准实坐标下，欧氏平面的 volume 是平面勒贝格测度，值在 ℝ≥0∞。ENNReal.ofReal 将正实阈值原值嵌入该比较域。",
+      "dependencies": "这里用欧氏 volume 的正交坐标归一化与 Lebesgue 乘积测度，以及 ENNReal.ofReal 在正实数上的保序性。量词中的 C 保证嵌入值有限。",
+      "hypotheses": "Lean 将阈值写成体积的严格下界，与中英题面的 λ₂(A)>C 和原文的 greater than 一致。",
+      "nonvacuity": "正方形可取有限体积超过任给的 C，全平面体积为正无穷，也满足每个有限 C 的比较，两种测度值都有实例。",
+      "quantifiers": "固定共同阈值 C 后对每个 A 检验体积，既覆盖超过 C 的有限体积，也覆盖体积为正无穷的集合。",
+      "scope_and_credit": "原刊把可变常数写在严格比较处，固定 E352 索引使用至少达到一个常数的比较。统一阈值可上移解释二者的存在性等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共线点和重合点的行列式为零，会被面积等式排除。目标只检查三个顶点，连接它们的边和内部可跨出集合。",
+      "clause": "vertices",
+      "conclusion": "证明 wishpool_target_prop 给出统一阈值及每个合格 A 中的单位面积三点。证明 ¬ wishpool_target_prop 需要对每个正实 C 给出体积严格超过 C 的勒贝格可测 A，并排除其中所有三点的单位面积。",
+      "definitions": "p、q、r 是同一实欧氏平面的点。三个成员关系表达三角形顶点都落在 A，面积由这些点的坐标给出。",
+      "dependencies": "从三个成员关系直接读取顶点要求。行列式非零时三个点不共线，从这三个点可得到固定 Formal Conjectures 所用的非退化仿射三角形。",
+      "hypotheses": "只凭 A 的可测性和体积界推出顶点见证。见证条件由各顶点的成员关系和精确面积共同限定。",
+      "nonvacuity": "点 (0,0)、(2,0)、(0,1) 给出面积一的三角形。包含这三个点的足够大闭正方形同时提供合格集合的示例。",
+      "quantifiers": "合格的 A 给定后才存在 p、q、r，三者可随 A 变化。三个成员关系与面积等式处于同一个存在量词的作用域。",
+      "scope_and_credit": "印本问句逐字使用 contains the vertices。Mauldin 2002 年章节定理 1.3 的外测度结论保证面积严格大于一，凸集可插值到一，一般可测集仍缺这个步骤。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换两个顶点改变有向行列式的符号，绝对值保持面积。面积比一大或小的三角形都不能作目标的见证。",
+      "clause": "unsigned-area",
+      "conclusion": "等式要求准确达到面积一。绝对值保留顺时针与逆时针次序所得的相同几何面积。",
+      "definitions": "以 r 为基点，先取 p−r 与 q−r 两个差向量的二维行列式，再取绝对值并除以二，得到通常的无向欧氏面积。",
+      "dependencies": "数学对应使用二维平行四边形面积的行列式公式和三角形取其一半。坐标指标 0、1 对应 Fin 2 的两个坐标。",
+      "hypotheses": "面积计算只需要两个实坐标。零行列式会自动违反面积一的等式，所以两两不同及不共线都由结论保证。",
+      "nonvacuity": "对 (2,0)、(0,1)、(0,0)，目标中的行列式为 2，绝对值除以 2 得到实数 1。",
+      "quantifiers": "同一组已选定的 p、q、r 要满足面积等式。等式右侧是固定实常数 1，原问没有在这里增加面积参数。",
+      "scope_and_credit": "Erdős 的面积一问句未限制三角形形状。此前无限测度段落提到的等腰、直角等结论及最近处的尖锐常数猜想各有自己的适用范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbbc68cebe625825971ec872efe5e00f4b14e0550a56623b4baee158cf2d0b8f",
+  "repository": "lean4human/L4H-20261214-004831-FB1E-UnitAreaTrianglesInLargePlanarSets",
+  "reviewer_operation": "site-review-Ilp7tL7IlKQcjZxjbn4xaUyNQRCs-_KwKl7OKzTL_Lk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 原刊《Set Theoretic, Measure Theoretic, Combinatorial, and Number Theoretic Problems Concerning Point Sets in Euclidean Space》，Real Analysis Exchange 4(2)（1978–1979），113–138，印本第 122 页（PDF 第 10 页）的问句为 “Is it true that there is an absolute constant C so that if S has planar measure greater than C then S contains the vertices of a triangle area 1?”。本次核对的是作者档案的固定扫描，SHA-256 为 dc61e56e53e4ed0ff5d86487a1459b1baaa13956e9e7b50804744a482e8fa932。https://users.renyi.hu/~p_erdos/1978-40.pdf#page=10\n\n印本第 123 页延续第 122 页的开圆盘例子并另猜测临界值为 4π/(3√3)。开圆盘半径为 2·3^(−3/4)，边界内接等边三角形的最大面积是 1，开圆盘内的三角形面积严格小于 1。这个例子排除一切小于该圆盘测度的候选阈值。第 137 页所述 Graham 结果讨论整个平面的有限分割中存在一个含有给定面积三角形的部分，其量词和适用对象与第 122 页的任意大测度集合不同。管理引文第一条对应第 122 页的存在性问句，第二条对应 Erdős Problems 中等价的非严格阈值写法。原文在所引版本仍将该命题作为提问，故登记 kind 和 form 均为 open-question，source=research-paper，学科为离散几何与测度论。https://users.renyi.hu/~p_erdos/1978-40.pdf#page=11 https://www.erdosproblems.com/352#neutral\n\n原刊第 122 页先说明无限测度情形可由勒贝格密度定理得到。Mauldin 的作者稿《Some Problems and Ideas of Erdős in Analysis and Geometry》第 5 节（作者稿第 6–8 页，2013 年版 DOI 10.1007/978-3-642-39286-3_13）亦指出正测度无界集合的情形，重述存在性与最优值两个问题，并将存在性化为对任意有限 n 都有效的同一阈值。Freiling 与 Mauldin 的尖锐阈值论证涵盖至多三个紧凸集的内部之并。Mauldin 2002 年章节的作者稿第 1 节定理 1.3（PDF 第 3 页）在外测度超过 4π/(3√3) 时推出有三角形的面积严格大于 1。凸性允许沿边连续移动顶点以达到 1，一般可测集无需包含该线段。上述范围不足以确定全称命题的真假。https://sites.cos.unt.edu/~mauldin/papers/no123.pdf#page=3 https://sites.cos.unt.edu/~mauldin/papers/no153.pdf#page=7\n\nFormal Conjectures 固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos352.erdos_352 位于第 38–43 行，Git blob 为 e6d9808a2e94406f1a45e4b00313b17a0c6f8b02。文件版权头和同一提交的 LICENSE 均指向 Apache-2.0。该声明以 sorry 收尾，许可证适用于代码，声明只能佐证题意。已核材料未给出与本站全范围一致的完整外部证明或否证，两条已保存引文的普通来源角色适当。本站 proved 或 disproved 依赖题仓对相应固定目标和提交的必需 CI 与同一运行及尝试的正式回执。本次只给来源审核结论。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/352.lean#L37-L43 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/LICENSE",
+  "source_digest": "0a9325d9461ccb757543983102daec5a14100606d04d7659f3ecfb1932b76898",
+  "target_id": "proposition"
+}
