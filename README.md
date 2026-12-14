@@ -1,3 +1,19 @@
+# Existence of a Measure Threshold for Unit-Area Triangles (Erdős Problem 352)
+
+## Original statement
+
+Does there exist an absolute constant $C>0$ such that every Lebesgue-measurable set $A\subseteq\mathbb{R}^2$ with $\lambda_2(A)>C$ contains all three vertices of a triangle of area exactly $1$?
+
+## Source or original work
+
+Paul Erdős, Set Theoretic, Measure Theoretic, Combinatorial, and Number Theoretic Problems Concerning Point Sets in Euclidean Space, Real Analysis Exchange 4 (1978–1979), 113–138. See the question on p. 122 about a universal area threshold.
+
+## Definitions and assumptions
+
+Here $\lambda_2$ denotes planar Lebesgue measure and may take the value $+\infty$. The area is ordinary unsigned Euclidean area.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
