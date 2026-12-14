@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-004831-FB1E-UnitAreaTrianglesInLargePlanarSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fba28bd05fbbee46c2b2cb505ddb0ff227bff786e2c472fc6383c32c74001630",
+      "source": {
+        "revision": "57b9939515f0a1cbb5702394d2aea7f5c7fddf1d",
+        "path": "README.md",
+        "sha256": "8420d014be2857ad1e59d5a10c15e23d29b65eff989af324716be0493ce50a6f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 122, the question beginning “Is it true that there is an absolute constant”.",
+        "prior_credit": "Paul Erdős posed the finite-threshold question and discussed the infinite-measure case. Formal Conjectures records the existential threshold formulation."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $C>0$ such that every Lebesgue-measurable set $A\\subseteq\\mathbb{R}^2$ with $\\lambda_2(A)>C$ contains all three vertices of a triangle of area exactly $1$?",
+          "title": "Existence of a Measure Threshold for Unit-Area Triangles (Erdős Problem 352)",
+          "value": "This target asks for a universal finite threshold for area exactly one in all Lebesgue-measurable planar sets."
+        },
+        "zh": {
+          "statement": "是否存在一个绝对常数 $C>0$，使得每个满足 $\\lambda_2(A)>C$ 的勒贝格可测集 $A\\subseteq\\mathbb{R}^2$ 都包含某个面积恰为 $1$ 的三角形的三个顶点？",
+          "title": "平面集合中单位面积三角形的测度阈值是否存在（Erdős 第 352 题）",
+          "value": "该目标明确量化所有勒贝格可测平面集合，询问保证出现面积恰为一的三角形的统一有限阈值是否存在。"
+        }
+      }
+    }
+  }
 }
