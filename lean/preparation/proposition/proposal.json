@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute constant $C>0$ such that every Lebesgue-measurable set",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n  ∀ A : Set (EuclideanSpace ℝ (Fin 2)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $\\lambda_2(A)>C$ 的勒贝格可测集 $A\\subseteq\\mathbb{R}^2$",
+      "id": "measurable-sets",
+      "lean_fragment": "∀ A : Set (EuclideanSpace ℝ (Fin 2)),\n    MeasureTheory.NullMeasurableSet A MeasureTheory.MeasureSpace.volume →\n    ENNReal.ofReal C < MeasureTheory.MeasureSpace.volume A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\lambda_2$ denotes planar Lebesgue measure and may take the value $+\\infty$.",
+      "id": "planar-volume",
+      "lean_fragment": "ENNReal.ofReal C < MeasureTheory.MeasureSpace.volume A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains all three vertices of a triangle of area exactly $1$?",
+      "id": "vertices",
+      "lean_fragment": "∃ p q r : EuclideanSpace ℝ (Fin 2),\n      p ∈ A ∧ q ∈ A ∧ r ∈ A ∧\n        abs ((p 0 - r 0) * (q 1 - r 1) - (q 0 - r 0) * (p 1 - r 1)) / 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "三角形的面积指通常的无向欧氏面积。",
+      "id": "unsigned-area",
+      "lean_fragment": "abs ((p 0 - r 0) * (q 1 - r 1) - (q 0 - r 0) * (p 1 - r 1)) / 2 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fa390da9212b43405d0c9bf84c9fd12b82abbb2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the universal threshold and the exact area condition explicit. A proof would supply one threshold for every qualifying set. A disproof would supply sets of arbitrarily large measure with no unit-area triangle.",
+      "credit": "Paul Erdős posed the finite-threshold question and gave a disk that bounds any possible threshold from below. Chris Freiling and R. Daniel Mauldin proved results for triangles with area greater than one and for restricted classes of sets.",
+      "motivation": "A large measurable set in the plane can have many separated pieces. The question asks whether its total area alone can force three points to form a triangle with area exactly one.",
+      "statement": "Does there exist an absolute constant $C>0$ such that every Lebesgue-measurable set $A\\subseteq\\mathbb{R}^2$ with $\\lambda_2(A)>C$ contains all three vertices of a triangle of area exactly $1$?",
+      "title": "Existence of a Measure Threshold for Unit-Area Triangles (Erdős Problem 352)"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确给出统一阈值和精确面积条件。证明需要一个适用于所有合格集合的阈值。否证需要任意大测度且不含单位面积三角形顶点的集合。",
+      "credit": "Paul Erdős 提出统一有限阈值的问题，并用圆盘说明任何可行阈值的下界。Chris Freiling 与 R. Daniel Mauldin 得到了面积大于一的结果，以及适用于受限集合的精确面积结果。",
+      "motivation": "平面上的大测度可测集可能由许多彼此分离的部分组成。这道题询问，单凭总测度是否足以保证其中三点组成面积恰为一的三角形。",
+      "statement": "是否存在一个绝对常数 $C>0$，使得每个满足 $\\lambda_2(A)>C$ 的勒贝格可测集 $A\\subseteq\\mathbb{R}^2$ 都包含某个面积恰为 $1$ 的三角形的三个顶点？",
+      "title": "平面集合中单位面积三角形的测度阈值是否存在（Erdős 第 352 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-004831-FB1E-UnitAreaTrianglesInLargePlanarSets",
+  "review_scope": {
+    "boundary_cases": "体积等于 C 时严格前提不成立，正无穷体积满足前提，零体积不满足。顶点共线或重合使面积为零。圆盘例子的边界说明临界值的严格性有意义。",
+    "correspondence": {
+      "conclusion": "存在三个都属于 A 的点，无向面积恰为一。面积等式排除了点重复和共线，也不要求三角形边与内部属于 A。",
+      "correspondence": "中英文保留相同的阈值、集合、三个顶点和精确面积。固定索引的非严格体积比较可通过阈值增加一从原文严格版得到，Borel 版本可通过同测度 Borel 子集传到完备化可测版本。两种语言题面和假设的 12 处公式均用指定 KaTeX 0.19.1 严格渲染核对。",
+      "definitions": "以两个实正交坐标表示平面，用标准体积及其完备化表示勒贝格测度和可测性，用两个差向量的行列式绝对值的一半表示面积。",
+      "hypotheses": "同一个实常数 C 为正，对任意勒贝格可测 A 要求其平面体积严格超过 C。集合无需满足有界性、凸性或有限测度。",
+      "reviewer": "site-review-Ilp7tL7IlKQcjZxjbn4xaUyNQRCs-_KwKl7OKzTL_Lk",
+      "scope": "本题为原刊的有限阈值存在性问句。第 123 页另猜最优常数。固定 Formal Conjectures 声明和后续局部书面结果只提供题意和背景，本站证明或否证有独立的正式 CI 验收。",
+      "source_statement": "印本第 122 页询问是否存在绝对常数，使得每个测度严格超过该常数的平面集合都含有面积一的三角形的顶点。中英文题面保留这个存在性问题。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib。比对使用标准欧氏坐标体积、测度完备化及二维面积公式。固定 Formal Conjectures 文件是来源对照，本次审核采用文本与数学核对，正式 Lean 验收读取题仓 CI 回执。",
+    "domains": "C 是有限实数。A 是标准实欧氏平面的任意子集，可测性作为前提。体积取扩展非负实数，三个顶点在同一实平面，面积计算和等式在实数中。",
+    "nonvacuity": "闭正方形的面积可任意增大，因而每个有限 C 都有有限测度的合格集合。面积一亦可由正方形中的点 (0,0)、(2,0)、(0,1) 实现。",
+    "preparer": "site-publication-0fa390da9212b43405d0c9bf84c9fd12b82abbb2",
+    "reviewer": "site-review-Ilp7tL7IlKQcjZxjbn4xaUyNQRCs-_KwKl7OKzTL_Lk",
+    "source_sha256": "0a9325d9461ccb757543983102daec5a14100606d04d7659f3ecfb1932b76898",
+    "target_digest": "fba28bd05fbbee46c2b2cb505ddb0ff227bff786e2c472fc6383c32c74001630"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 122, the question beginning “Is it true that there is an absolute constant”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the finite-threshold question and discussed the infinite-measure case. Formal Conjectures records the existential threshold formulation.",
+    "revision": "0fa390da9212b43405d0c9bf84c9fd12b82abbb2",
+    "sha256": "0a9325d9461ccb757543983102daec5a14100606d04d7659f3ecfb1932b76898"
+  },
+  "source_digest": "0a9325d9461ccb757543983102daec5a14100606d04d7659f3ecfb1932b76898",
+  "sources": {
+    "README.md": {
+      "sha256": "0a9325d9461ccb757543983102daec5a14100606d04d7659f3ecfb1932b76898"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ C : ℝ, 0 < C ∧\n  ∀ A : Set (EuclideanSpace ℝ (Fin 2)),\n    MeasureTheory.NullMeasurableSet A MeasureTheory.MeasureSpace.volume →\n    ENNReal.ofReal C < MeasureTheory.MeasureSpace.volume A →\n    ∃ p q r : EuclideanSpace ℝ (Fin 2),\n      p ∈ A ∧ q ∈ A ∧ r ∈ A ∧\n        abs ((p 0 - r 0) * (q 1 - r 1) - (q 0 - r 0) * (p 1 - r 1)) / 2 = 1\n)\n",
+    "state": "preparing",
+    "target_digest": "fba28bd05fbbee46c2b2cb505ddb0ff227bff786e2c472fc6383c32c74001630"
+  },
+  "target_id": "proposition"
+}
